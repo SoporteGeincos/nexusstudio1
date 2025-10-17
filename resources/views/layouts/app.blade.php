@@ -71,41 +71,12 @@
                 <!-- Menú -->
                 <div class="flex items-center space-x-4">
                     <a href="{{ route('dashboard') }}" class="text-geincos-accent hover:text-white px-3 py-2 rounded-md text-sm font-medium transition duration-150">Inicio</a>
-                    <a href="{{ route('manuales.index') }}" class="text-geincos-accent hover:text-white px-3 py-2 rounded-md text-sm font-medium transition duration-150">Carrito</a>
-                    <a href="{{ route('contingencias.index') }}" class="text-geincos-accent hover:text-white px-3 py-2 rounded-md text-sm font-medium transition duration-150">Mis pedidos</a>
+                    {{-- Enlaces ocultados: Carrito, Mis pedidos y menús desplegables (ocultados por petición del usuario) --}}
 
-                    <div class="relative group">
-                        <button class="text-geincos-accent hover:text-white px-3 py-2 rounded-md text-sm font-medium flex items-center gap-1 transition duration-150">
-                            --
-                            <svg class="w-3 h-3 mt-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                            </svg>
-                        </button>
-                        <div class="absolute left-0 mt-2 w-48 bg-white rounded-lg shadow-lg opacity-0 group-hover:opacity-100 invisible group-hover:visible transition-all duration-200 z-50">
-                            <a href="{{ route('audifonos.index') }}" class="block px-4 py-2 text-gray-800 hover:bg-geincos-primary/10 transition">---</a>
-                            <a href="{{ route('audifono_marcas.index') }}" class="block px-4 py-2 text-gray-800 hover:bg-geincos-primary/10 transition">---</a>
-                            <a href="{{ route('audifono_estados.index') }}" class="block px-4 py-2 text-gray-800 hover:bg-geincos-primary/10 transition">---</a>
-                        </div>
-                    </div>
-                    <div class="relative group">
-                        <button class="text-geincos-accent hover:text-white px-3 py-2 rounded-md text-sm font-medium flex items-center gap-1 transition duration-150">
-                            ----
-                            <svg class="w-3 h-3 mt-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                            </svg>
-                        </button>
-                        <div class="absolute left-0 mt-2 w-48 bg-white rounded-lg shadow-lg opacity-0 group-hover:opacity-100 invisible group-hover:visible transition-all duration-200 z-50">
-                            <a href="{{ route('proveedores.index') }}" class="block px-4 py-2 text-gray-800 hover:bg-geincos-primary/10 transition">Proveedores de Telefonía</a>
-                            <a href="{{ route('proveedores_internets.index') }}" class="block px-4 py-2 text-gray-800 hover:bg-geincos-primary/10 transition">Proveedores de Internet</a>
-                            <a href="{{ route('vlans.index') }}" class="block px-4 py-2 text-gray-800 hover:bg-geincos-primary/10 transition">VLANs</a>
-                            <a href="{{ route('ip_troncales.index') }}" class="block px-4 py-2 text-gray-800 hover:bg-geincos-primary/10 transition">IP Troncales</a>
-                            <a href="{{ route('prefijos_operadores.index') }}" class="block px-4 py-2 text-gray-800 hover:bg-geincos-primary/10 transition">Prefijos de Operadores</a>
-                       
-                        </div>
-
-                    </div>
-
-                    <a href="{{ route('migracion_oficinas.index') }}" class="text-geincos-accent hover:text-white px-3 py-2 rounded-md text-sm font-medium transition duration-150">Migración de Oficinas</a>
+                  {{--  <a href="{{ route('migracion_oficinas.index') }}" class="text-geincos-accent hover:text-white px-3 py-2 rounded-md text-sm font-medium transition duration-150">Migración de Oficinas</a>--}}
+                    @auth
+                    <a href="{{ route('trabajos.market') }}" class="text-geincos-accent hover:text-white px-3 py-2 rounded-md text-sm font-medium transition duration-150">Marketplace</a>
+                    @endauth
                     <a href="{{ route('estados.index') }}" class="text-geincos-accent hover:text-white px-3 py-2 rounded-md text-sm font-medium transition duration-150">Estados</a>
 
                     <!-- Dropdown de Usuario -->
@@ -130,6 +101,7 @@
                             </div>
                             <a href="{{ route('perfil.show') }}" class="block px-4 py-2 text-gray-800 hover:bg-geincos-primary/10 transition">Ver Perfil</a>
                             <a href="{{ route('perfil.edit') }}" class="block px-4 py-2 text-gray-800 hover:bg-geincos-primary/10 transition">Editar Perfil</a>
+                            <a href="{{ route('trabajos.create') }}" class="block px-4 py-2 text-gray-800 hover:bg-geincos-primary/10 transition">Publicar un nuevo trabajo</a>
                             <a href="{{ route('perfil.change-password') }}" class="block px-4 py-2 text-gray-800 hover:bg-geincos-primary/10 transition">Cambiar Contraseña</a>
                             <form method="POST" action="{{ route('logout') }}">
                                 @csrf
@@ -152,7 +124,17 @@
         <p class="mt-2 text-lg text-[#7b53fe]">
             @yield('subheader', 'Nos alegra tenerte de vuelta en el sistema 👋')
         </p>
-    </div>
+
+        {{-- Incluir galería compacta justo después del mensaje de bienvenida --}}
+       {{-- @php
+            // Obtener los últimos 4 trabajos para mostrar en el header (si el modelo existe)
+            $headerTrabajos = null;
+            if (class_exists(\App\Models\Trabajo::class)) {
+                $headerTrabajos = \App\Models\Trabajo::latest()->take(4)->get();
+            }
+        @endphp
+        @includeWhen(isset($headerTrabajos), 'galeria.index', ['trabajos' => $headerTrabajos])
+    </div>--}}
 </header>
 
     <!-- MAIN -->

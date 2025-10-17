@@ -104,9 +104,7 @@
                     <p class="mb-8 text-xl text-gray-300 max-w-lg lg:max-w-none mx-auto lg:mx-0">
                         También puedes visitar nuestra página web para encontrar más información:
                     </p>
-                    <a href="https://geincos.com/" class="inline-block px-8 py-3 bg-geincos-dark-blue text-white font-bold rounded-lg hover:bg-geincos-light-blue hover:text-geincos-dark-blue transition duration-300 shadow-xl">
-                        CLIC AQUÍ
-                    </a>
+                    
                 </div>
 
                 <!-- Columna de Imagen -->

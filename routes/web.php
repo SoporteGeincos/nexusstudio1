@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\TrabajoController;
+use App\Http\Controllers\ComentarioController;
 use App\Http\Controllers\ManualController;
 use App\Http\Controllers\ContingenciaController;
 use App\Http\Controllers\AudifonoController;
@@ -20,6 +22,22 @@ use App\Http\Controllers\DashboardController;
 Route::get('/', function () {
     return view('welcome');
 });
+
+// Rutas para la galería de trabajos
+Route::get('/galeria', [TrabajoController::class, 'index'])->name('galeria.index');
+
+// Marketplace: crear/listar trabajos (protegido)
+Route::middleware(['auth'])->group(function () {
+    Route::get('/trabajos/market', [TrabajoController::class, 'create'])->name('trabajos.market');
+    Route::get('/trabajos/create', [TrabajoController::class, 'create'])->name('trabajos.create');
+    Route::post('/trabajos', [TrabajoController::class, 'store'])->name('trabajos.store');
+    Route::post('/trabajos/{trabajo}/comprar', [TrabajoController::class, 'comprar'])->name('trabajos.comprar');
+    // Comentarios y valoraciones
+    Route::post('/trabajos/{trabajo}/comentarios', [ComentarioController::class, 'store'])->name('trabajos.comentarios.store');
+});
+
+// Página pública de detalle de trabajo (comentarios visibles)
+Route::get('/trabajos/{trabajo}', [TrabajoController::class, 'show'])->name('trabajos.show');
 
 Route::get('/dashboard', function () {
     return view('dashboard');
