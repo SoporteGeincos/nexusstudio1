@@ -54,7 +54,7 @@
                     @endforeach
                 </select>
             </div>
-
+          ///ESTO ES UNA PRUEBA 
             <button type="submit" class="animated-button w-full sm:w-auto px-6 py-3 text-lg font-semibold rounded-full text-white bg-geincos-primary">
                 Guardar Audífono
             </button>
